@@ -1,0 +1,54 @@
+use loco_rs::{app::AppContext, Error, Result};
+use tonic::transport::Channel;
+use zerpto_core::{helpers, http::problem::Problem, settings::CoreSettings};
+
+use super::{Peer, PeerSettings};
+
+/// One lazy gRPC channel per peer, built at boot and kept in
+/// `ctx.shared_store`.
+#[derive(Debug, Clone)]
+pub struct PeerClients {
+    pub partner: Channel,
+    pub accounting: Channel,
+    pub inventory: Channel,
+    pub order: Channel,
+}
+
+impl PeerClients {
+    /// Builds the channels from config. Nothing connects until the first call.
+    ///
+    /// # Errors
+    ///
+    /// When an address is missing or invalid.
+    pub fn build(ctx: &AppContext) -> Result<Self> {
+        let peers: PeerSettings = CoreSettings::section(ctx, "peers")?;
+        let channel = |setting: &str, url: &str| {
+            if url.trim().is_empty() {
+                return Err(Error::string(&format!(
+                    "settings.peers.{setting} is not set"
+                )));
+            }
+            helpers::channel(url)
+        };
+        Ok(Self {
+            partner: channel("partner_url", &peers.partner_url)?,
+            accounting: channel("accounting_url", &peers.accounting_url)?,
+            inventory: channel("inventory_url", &peers.inventory_url)?,
+            order: channel("order_url", &peers.order_url)?,
+        })
+    }
+
+    /// The channels registered at boot, for a call to `peer`.
+    ///
+    /// # Errors
+    ///
+    /// The peer's `503` when none are registered.
+    pub fn require(ctx: &AppContext, peer: Peer) -> std::result::Result<Self, Problem> {
+        ctx.shared_store.get::<Self>().ok_or_else(|| {
+            tracing::error!(
+                "no PeerClients registered; add the `PeerClientsInitializer` initializer"
+            );
+            peer.unavailable()
+        })
+    }
+}

@@ -1,0 +1,52 @@
+# The manifest of the fulfillment extension, the only copy.
+# Served by the backend at GET /manifest.yaml (service/src/http/manifest.rs, which compiles this file
+# in). Only `remote` is filled, when the request is served: with EXTENSION_URL plus
+# /mf/mf-manifest.json. Everything else is written out here. `version` is set by scripts/version.py
+# with the rest of the repository's version, and `expose` and `shared` follow SHARED_DEPENDENCIES in
+# @zerpto/ui (web.ui/src/federation.js).
+# Shape and checks: srv.iam/service/src/extensions/manifest.rs and manifest_check.rs.
+# `fulfillment` is first-party and not a core extension (`CORE_KEYS` in IAM): it is registered with
+# this address and approved once, and each company can then enable or disable it. Nothing
+# registers it yet.
+key: fulfillment
+name: Fulfillment
+description: Goods receipts, purchase returns and deliveries.
+version: "0.1.0"
+core_api: "^1"
+requires:
+  services: []
+  grpc: []
+  topics: []
+  permissions: []
+backend:
+  publishes: []
+  permissions:
+    - { key: "purchasing.read", kind: read, minimum_plan: free, description: "View goods receipts." }
+    - { key: "purchasing.manage", kind: write, minimum_plan: free, description: "Create and post goods receipts." }
+    - { key: "sales.read", kind: read, minimum_plan: free, description: "View deliveries." }
+    - { key: "sales.manage", kind: write, minimum_plan: free, description: "Create and post deliveries." }
+frontend:
+  mode: module-federation
+  remote: ${remote}
+  expose: ./Routes
+  # Groups: sales, purchases, inventory, accounting, tax-assets, catalog. Icons: names in
+  # web.app/src/components/app/menu-icons.ts. Routes are handled by federation/remote/router.ts.
+  # `order` 30 sits after partner (10) and order (20) in both groups.
+  menu:
+    - key: goods-receipts
+      group: purchases
+      order: 30
+      icon: inbox-arrow-down
+      label: { en: Goods receipts, id: Penerimaan barang }
+      route: /fulfillment/receipts
+      create_route: /fulfillment/receipts/new
+      permission: purchasing.read
+    - key: deliveries
+      group: sales
+      order: 30
+      icon: truck
+      label: { en: Deliveries, id: Pengiriman }
+      route: /fulfillment/deliveries
+      create_route: /fulfillment/deliveries/new
+      permission: sales.read
+  shared: {"react": "^19.2.0", "react/jsx-runtime": "^19.2.0", "react/jsx-dev-runtime": "^19.2.0", "react-dom": "^19.2.0", "react-dom/client": "^19.2.0", "@headlessui/react": "^2.2.0", "@zerpto/ui": "^0.1.0"}

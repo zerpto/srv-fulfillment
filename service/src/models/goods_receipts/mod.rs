@@ -1,0 +1,54 @@
+//! Goods receipts: what vendors delivered against purchase orders.
+
+mod active_model_behavior;
+// Files are off: fulfillment has no object storage. They are to go through relay.
+// mod add_evidences;
+mod apply;
+// mod attach_delivery_note;
+mod begin_posting;
+mod cancel;
+mod check;
+mod checked_line;
+mod checked_posting;
+mod checked_receipt;
+mod claim_posting;
+mod create;
+mod detail;
+mod details;
+// mod file_limits;
+mod filter;
+mod finalize_posting;
+mod find_for_tenant;
+mod lines;
+mod lines_by_id;
+mod list_for_tenant;
+mod lock;
+mod merge;
+mod new_line;
+mod new_receipt;
+mod next_number;
+mod over_receipt;
+mod post;
+mod posted_lines_of_vendor;
+mod prepare_posting;
+mod receipt_changes;
+mod receipt_error;
+mod receipt_line;
+mod release_posting;
+mod revert_posting;
+mod status;
+mod store_lines;
+
+pub use super::_entities::goods_receipts::{ActiveModel, Column, Entity, Model};
+pub use checked_line::CheckedLine;
+pub use checked_posting::CheckedPosting;
+pub use checked_receipt::CheckedReceipt;
+pub use detail::Detail;
+// pub use file_limits::{MAX_DELIVERY_NOTE_SIZE, MAX_EVIDENCE_SIZE};
+pub use filter::Filter;
+pub use new_line::NewLine;
+pub use new_receipt::NewReceipt;
+pub use receipt_changes::ReceiptChanges;
+pub use receipt_error::ReceiptError;
+pub use receipt_line::ReceiptLine;
+pub use status::Status;

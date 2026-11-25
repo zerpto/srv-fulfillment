@@ -1,0 +1,37 @@
+use axum::http::{HeaderMap, StatusCode};
+use loco_rs::prelude::*;
+use zerpto_core::http::{idempotency::IdempotencyKey, problem::ApiResult, session::CurrentSession};
+
+use super::{find::find, respond::respond};
+use crate::http::v1::controllers::Access;
+
+/// `POST /v1/sales/deliveries/{id}/confirm`: post a draft, or finish one
+/// whose posting was cut short. With an `Idempotency-Key`, a retry returns the
+/// delivery as it is.
+#[debug_handler]
+pub async fn confirm(
+    session: CurrentSession,
+    State(ctx): State<AppContext>,
+    headers: HeaderMap,
+    Path(id): Path<String>,
+) -> ApiResult {
+    let tenant_id = Access::SalesManage.require(&session, &ctx).await?;
+    let delivery = find(&ctx, tenant_id, &id).await?;
+
+    let key = IdempotencyKey::from_headers(
+        &headers,
+        &format!("delivery-confirm:{}", delivery.id),
+        &tenant_id.to_string(),
+    )?;
+    if let Some(key) = &key {
+        if key.recall(&ctx).await?.is_some() {
+            return respond(&ctx, StatusCode::OK, delivery).await;
+        }
+    }
+
+    let posted = delivery.post(&ctx).await?;
+    if let Some(key) = &key {
+        key.remember(&ctx, &posted.id.to_string()).await?;
+    }
+    respond(&ctx, StatusCode::OK, posted).await
+}
