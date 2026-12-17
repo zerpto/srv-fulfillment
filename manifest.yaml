@@ -11,7 +11,7 @@
 key: fulfillment
 name: Fulfillment
 description: Goods receipts, purchase returns and deliveries.
-version: "0.1.0"
+version: "0.1.1"
 core_api: "^1"
 requires:
   services: []
