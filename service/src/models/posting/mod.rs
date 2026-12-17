@@ -1,6 +1,7 @@
-//! What goods receipts and deliveries share to post a document: the stock
-//! posting asked of inventory, the attempt that holds a document while it is
-//! asked, and the event published once the document is posted.
+//! What goods receipts and deliveries share to post a document.
+//!
+//! That is the stock posting asked of inventory, the attempt that holds a document
+//! while it is asked, and the event published once the document is posted.
 //!
 //! A confirm goes: ask the peers that can refuse; in one transaction move the
 //! draft to `posting` and store the [`StockPosting`]; ask inventory with no

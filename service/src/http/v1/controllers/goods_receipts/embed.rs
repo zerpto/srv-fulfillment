@@ -1,4 +1,4 @@
-use std::collections::BTreeSet;
+use std::collections::{BTreeSet, HashMap};
 
 use loco_rs::app::AppContext;
 use uuid::Uuid;
@@ -60,7 +60,7 @@ pub(super) async fn embed(
             let item_ids: Vec<Uuid> = item_ids.into_iter().collect();
             peers::items(ctx, tenant_id, &item_ids).await?
         } else {
-            Default::default()
+            HashMap::default()
         };
         receipt.purchase_orders = Some(
             order_ids

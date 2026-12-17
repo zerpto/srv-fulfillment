@@ -10,6 +10,12 @@ use crate::http::v1::{controllers::Access, requests::goods_receipts::UpdateRecei
 
 /// `PATCH /v1/purchasing/receipts/{id}`: change a draft; `lines` replaces the
 /// whole list. The result is checked as a new receipt would be.
+///
+/// # Errors
+///
+/// Returns the problem response for a request that is refused or cannot be served:
+/// no permission, an unknown record, an invalid body, a state the document is not in,
+/// or a peer that cannot answer.
 #[debug_handler]
 pub async fn update(
     session: CurrentSession,
@@ -25,6 +31,6 @@ pub async fn update(
     let merged = receipt.merge(&ctx.db, changes).await??;
     // The peers are asked before the transaction opens.
     let checked = merged.check(&ctx, tenant_id).await?;
-    let changed = receipt.apply(&ctx.db, &checked, replace_lines).await??;
-    respond(&ctx, StatusCode::OK, changed).await
+    let saved = receipt.apply(&ctx.db, &checked, replace_lines).await??;
+    respond(&ctx, StatusCode::OK, saved).await
 }

@@ -17,8 +17,9 @@ use crate::{
 /// The most delivery ids one `ListPostedDeliveryLines` may ask about.
 pub const MAX_DELIVERY_IDS: usize = 100;
 
-/// Serves `zerpto.fulfillment.v1.Deliveries`. Reads only, scoped by the
-/// request's tenant. An unknown, foreign or malformed id is a normal answer
+/// Serves `zerpto.fulfillment.v1.Deliveries`.
+///
+/// Reads only, scoped by the request's tenant. An unknown, foreign or malformed id is a normal answer
 /// without the record; too many ids is `INVALID_ARGUMENT`, a failed query
 /// `INTERNAL`. `GetDelivery` asks order for the customer of a delivery that has
 /// none stored, and answers `UNAVAILABLE` when order cannot name it.
@@ -90,7 +91,7 @@ impl Deliveries for DeliveriesService {
                 detail
                     .lines
                     .into_iter()
-                    .map(|line| describe_line(&detail.delivery, status, line)),
+                    .map(|line| describe_line(&detail.delivery, status, &line)),
             );
         }
         Ok(Response::new(ListPostedDeliveryLinesResponse { lines }))

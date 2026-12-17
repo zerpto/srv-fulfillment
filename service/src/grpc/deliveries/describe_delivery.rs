@@ -23,7 +23,7 @@ pub fn describe_delivery(detail: Detail, customer_id: Uuid) -> Result<Delivery, 
         customer_id: customer_id.to_string(),
         lines: lines
             .into_iter()
-            .map(|line| describe_line(&delivery, status, line))
+            .map(|line| describe_line(&delivery, status, &line))
             .collect(),
     })
 }
