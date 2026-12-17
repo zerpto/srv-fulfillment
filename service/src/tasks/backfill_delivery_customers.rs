@@ -11,6 +11,7 @@ use crate::{
 
 /// `cargo loco task deliveries:backfill_customer_id` stores the customer on the
 /// deliveries made before it was kept, asking order once for each sales order.
+///
 /// Safe to run again: only rows without a customer are touched. Those order
 /// cannot answer for are logged and left for the next run.
 pub struct BackfillDeliveryCustomers;
@@ -33,11 +34,12 @@ impl Task for BackfillDeliveryCustomers {
         let mut filled = 0;
         let mut left = 0_u64;
         for (tenant_id, sales_order_id) in Model::orders_without_customer(&ctx.db).await? {
-            let customer_id = match peers::sales_order(ctx, tenant_id, sales_order_id).await {
-                Ok(order) => order.and_then(|order| order.customer_id),
-                // The peer client has logged why.
-                Err(_) => None,
-            };
+            // The peer client has logged why an answer failed.
+            let customer_id = peers::sales_order(ctx, tenant_id, sales_order_id)
+                .await
+                .ok()
+                .flatten()
+                .and_then(|order| order.customer_id);
             let Some(customer_id) = customer_id else {
                 tracing::warn!(
                     %tenant_id,

@@ -18,6 +18,12 @@ use crate::{
 };
 
 /// `GET /v1/sales/deliveries`: newest first, with lines.
+///
+/// # Errors
+///
+/// Returns the problem response for a request that is refused or cannot be served:
+/// no permission, an unknown record, an invalid body, a state the document is not in,
+/// or a peer that cannot answer.
 #[debug_handler]
 pub async fn list(
     session: CurrentSession,

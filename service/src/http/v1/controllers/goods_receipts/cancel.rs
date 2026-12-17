@@ -7,6 +7,12 @@ use crate::http::v1::controllers::Access;
 
 /// `POST /v1/purchasing/receipts/{id}/cancel`: drop a draft. With an
 /// `Idempotency-Key`, a retry returns the receipt as it is.
+///
+/// # Errors
+///
+/// Returns the problem response for a request that is refused or cannot be served:
+/// no permission, an unknown record, an invalid body, a state the document is not in,
+/// or a peer that cannot answer.
 #[debug_handler]
 pub async fn cancel(
     session: CurrentSession,

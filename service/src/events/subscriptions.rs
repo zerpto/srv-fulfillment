@@ -12,6 +12,6 @@ use zerpto_core::events::consumer::Subscription;
 /// }
 /// ```
 #[must_use]
-pub fn subscriptions() -> Vec<Subscription> {
+pub const fn subscriptions() -> Vec<Subscription> {
     Vec::new()
 }

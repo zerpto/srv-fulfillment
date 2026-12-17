@@ -16,6 +16,12 @@ use crate::{
 
 /// `POST /v1/sales/deliveries`: record goods sent as a draft. With an
 /// `Idempotency-Key`, a retry returns the same delivery.
+///
+/// # Errors
+///
+/// Returns the problem response for a request that is refused or cannot be served:
+/// no permission, an unknown record, an invalid body, a state the document is not in,
+/// or a peer that cannot answer.
 #[debug_handler]
 pub async fn create(
     session: CurrentSession,

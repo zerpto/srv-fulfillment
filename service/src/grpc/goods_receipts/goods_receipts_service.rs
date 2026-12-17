@@ -16,8 +16,9 @@ use crate::{
 /// most lines of one page of `ListPostedGoodsReceiptLines`.
 pub const MAX_LINES: usize = 500;
 
-/// Serves `zerpto.fulfillment.v1.GoodsReceipts`. Reads only, scoped by the
-/// request's tenant. An unknown, foreign or malformed id is a normal answer
+/// Serves `zerpto.fulfillment.v1.GoodsReceipts`.
+///
+/// Reads only, scoped by the request's tenant. An unknown, foreign or malformed id is a normal answer
 /// without the record; too many ids or a page token this service did not
 /// write is `INVALID_ARGUMENT`, a failed query `INTERNAL`.
 pub struct GoodsReceiptsService {

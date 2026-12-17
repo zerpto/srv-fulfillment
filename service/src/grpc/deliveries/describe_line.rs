@@ -9,7 +9,7 @@ use crate::models::{deliveries, delivery_lines};
 pub fn describe_line(
     delivery: &deliveries::Model,
     status: DeliveryStatus,
-    line: delivery_lines::Model,
+    line: &delivery_lines::Model,
 ) -> DeliveryLineRef {
     DeliveryLineRef {
         line_id: line.id.to_string(),

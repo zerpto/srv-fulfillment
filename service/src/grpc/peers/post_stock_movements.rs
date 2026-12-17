@@ -9,7 +9,9 @@ use zerpto_proto::inventory::v1::{
 use super::{Peer, PeerClients};
 use crate::models::posting::{Movement, PostingAnswer, Refusal, Source, StockPosting};
 
-/// Asks inventory to apply a document's stock movements. The same source and
+/// Asks inventory to apply a document's stock movements.
+///
+/// The same source and
 /// posting always send the same request, which inventory applies at most once,
 /// so a call whose answer was lost is repeated to learn it.
 ///
