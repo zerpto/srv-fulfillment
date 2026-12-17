@@ -33,7 +33,7 @@ async fn backfill_delivery_customers() {
         );
         forget_customers(&ctx.db).await;
         // As from the command line, where no initializer registers the clients.
-        ctx.shared_store.remove::<PeerClients>();
+        let _ = ctx.shared_store.remove::<PeerClients>();
         let task = BackfillDeliveryCustomers;
 
         stubs.set_peers_down(true);
