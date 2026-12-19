@@ -1,4 +1,4 @@
-import { EyeIcon, ListBulletIcon, PencilSquareIcon, PlusIcon } from "@heroicons/react/20/solid";
+import { EyeIcon, PencilSquareIcon, PlusIcon } from "@heroicons/react/20/solid";
 import { TruckIcon } from "@heroicons/react/24/outline";
 import {
   type Column,
@@ -232,7 +232,14 @@ function DeliveryList() {
           list={list}
           columns={columns}
           rowKey={(delivery) => delivery.id}
-          empty={<EmptyState icon={ListBulletIcon} title={tl.empty} />}
+          empty={
+            <EmptyState
+              icon={TruckIcon}
+              title={tl.empty}
+              description={tl.emptyBody}
+              action={createButton}
+            />
+          }
           filtered={filter !== "all" || orderId !== ""}
           isSearchable
           searchDisabled
