@@ -12,7 +12,7 @@ default-run = "fulfillment"
 [workspace.dependencies]
 # What every service shares (HTTP contract, IAM client, events,
 # relay). Pinned to a released tag; update by bumping it.
-zerpto-core = { git = "https://github.com/zerpto/srv-core", tag = "v0.1.1" }
+zerpto-core = { git = "https://github.com/zerpto/srv-core", tag = "v0.1.2" }
 # The gRPC contracts (client and server code). Fulfillment serves `fulfillment`, and calls `partner`
 # (vendors), `inventory` (warehouses, items, stock postings), `accounting` (periods) and `order`
 # (purchase and sales orders); `iam` is the permission check zerpto-core makes.
