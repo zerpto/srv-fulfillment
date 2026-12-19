@@ -2,6 +2,7 @@ import { CheckIcon, TruckIcon } from "@heroicons/react/20/solid";
 import {
   Alert,
   Button,
+  DateField,
   DocAside,
   DocAsideSection,
   DocCard,
@@ -441,11 +442,10 @@ export function DeliveryForm({
           <DocAside title={tf.details}>
             <DocAsideSection title={tf.shipment}>
               <div className="flex flex-col gap-3">
-                <TextField
+                <DateField
                   label={tf.deliveryDate}
-                  type="date"
                   value={date}
-                  onChange={(event) => setDate(event.target.value)}
+                  onChange={setDate}
                   error={
                     early
                       ? tf.dateBeforeSource

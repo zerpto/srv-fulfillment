@@ -2,6 +2,7 @@ import { CheckIcon, TruckIcon } from "@heroicons/react/20/solid";
 import {
   Alert,
   Button,
+  DateField,
   DocAside,
   DocAsideSection,
   DocCard,
@@ -579,11 +580,10 @@ export function ReceiptForm({
                   error={showErrors && !warehouseId ? t.form.warehouseRequired : undefined}
                   disabled={saving !== null}
                 />
-                <TextField
+                <DateField
                   label={td.receivedOn}
-                  type="date"
                   value={date}
-                  onChange={(event) => setDate(event.target.value)}
+                  onChange={setDate}
                   error={showErrors && !date ? t.form.dateRequired : undefined}
                   disabled={saving !== null}
                 />
